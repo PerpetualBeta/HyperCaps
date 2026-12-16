@@ -264,8 +264,9 @@ final class HyperCapsEngine {
     }
 
     func requestPermissionAndStart(modifiers: CGEventFlags) async {
-        let options = [kAXTrustedCheckOptionPrompt.takeRetainedValue(): true] as CFDictionary
-        let trusted = AXIsProcessTrustedWithOptions(options)
+        // Version-gated: system prompt below macOS 27.3; on 27.3+ a silent
+        // registration that puts the app under Recently Requested in the pane.
+        let trusted = JorvikPermissionWatcher.promptForAccessibility()
         permissionGranted = trusted
 
         if !trusted {
