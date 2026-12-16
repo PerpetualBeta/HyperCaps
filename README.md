@@ -22,7 +22,7 @@ brew install --cask perpetualbeta/jorvik/hypercaps
 After installation:
 
 1. Launch HyperCaps — a Caps Lock icon appears in your menu bar
-2. Grant Accessibility permission when prompted
+2. Grant the Accessibility permission. Below macOS 27.3 the system prompt appears; on macOS 27.3 and later macOS shows no prompt, so follow the explainer behind **Grant Access** in Settings
 
 ## How It Works
 
@@ -90,8 +90,9 @@ Auto-updates are handled by Sparkle. Use the **Check for Updates…** entry in t
 
 Needed to intercept keyboard events and inject modifier flags.
 
-- Prompted automatically on first launch
-- Grant in: **System Settings → Privacy & Security → Accessibility**
+- Below macOS 27.3 the system prompt appears on first launch
+- On macOS 27.3 and later there is no system prompt. **Grant Access** in Settings explains the flow: add HyperCaps under **+ → Recently Requested** and choose **Override System Protections**. A grant of **Choose Apps** does not work and shows as **Limited**
+- Grant in: **System Settings → Privacy & Security → Accessibility** (macOS 26 and earlier) or **System Settings → Privacy & Security → System & App Protection Override** (macOS 27.3 and later)
 - Without this, the Hyper Key will not function
 
 ## Important: System Settings Caps Lock
